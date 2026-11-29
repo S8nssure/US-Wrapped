@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>US, Wrapped</title>
+    <style>
+        :root {
+            --forest: #2d4a2b;
+            --moss:   #5a7d3a;
+            --sage:   #a3b18a;
+            --cream:  #f1ede0;
+             --fern:   #3f6b3a;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: var(--cream);
+            background: var(--forest);
+        }
+
+        .slide {
+            min-height: 100vh;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 24px;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        .intro { background: linear-gradient(160deg, var(--moss), var(--forest)); }
+        .stats { background: linear-gradient(160deg, var(--forest), var(--fern)); }
+        .final { background: linear-gradient(160deg, var(--fern), var(--forest)); }
+
+        h1 { font-size: 3.5rem; margin: 0 0 10px; }
+        h2 { font-size: 2.2rem; margin: 0 0 20px; }
+
+        .gif {
+            width: 250px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background: var(--cream);
+            color: var(--forest);
+            border: none;
+            border-radius: 999px;
+            padding: 12px 32px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: var(--sage);
+        }
+    </style>
+</head>
+<body>
+    <!-- Slide 1: Intro -->
+    <div class="slide intro active">
+        <h1>US, Wrapped</h1>
+        <p>A lookback at my favorite person</p>
+        <button onclick="nextSlide(1)">Start</button>
+    </div>
+
+    <!-- Slide 2: Top Statistics -->
+    <div class="slide stats">
+        <h2>Top Statistics</h2>
+        <img class="gif" src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExMThqZmRncDU5MGE1aGFobzl6YmZxeTcxcXM5OGthenA4eDBlcXdnYyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/dCI1fQDAtIlW94Wvzb/giphy.gif" alt="You're Always in my Mind 24/7">
+        <p>Hours spent thinking about you: ∞</p>
+        <p>A time where i didnt think about you: N/A</p>
+        <p>Hours spent longing for you: ∞</p>
+        <button onclick="nextSlide(2)">Next</button>
+    </div>
+
+    <!-- Slide 3: Final Note -->
+    <div class="slide final">
+        <h2>Final Note</h2>
+        <p>Thank you for being such an important part of my life.</p>
+        <button onclick="nextSlide(0)">Replay</button>
+    </div>
+
+    <script>
+        function nextSlide(number) {
+            var slides = document.querySelectorAll('.slide');
+
+            for (var i = 0; i < slides.length; i++) {
+                slides[i].classList.remove('active');
+            }
+
+            slides[number].classList.add('active');
+        }
+    </script>
+</body>
+</html>
